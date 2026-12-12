@@ -44,7 +44,7 @@
     </tool>
     <sep/>
     <tool name="NOT Gate">
-      <a name="facing" val="south"/>
+      <a name="size" val="20"/>
     </tool>
     <tool name="AND Gate"/>
     <tool name="OR Gate"/>
@@ -111,6 +111,21 @@
       <a name="fanout" val="1"/>
       <a name="incoming" val="30"/>
     </comp>
+    <comp lib="0" loc="(2660,530)" name="Splitter">
+      <a name="appear" val="right"/>
+      <a name="bit0" val="none"/>
+      <a name="bit1" val="none"/>
+      <a name="bit2" val="none"/>
+      <a name="bit3" val="none"/>
+      <a name="bit4" val="none"/>
+      <a name="bit5" val="0"/>
+      <a name="bit6" val="none"/>
+      <a name="fanout" val="1"/>
+      <a name="incoming" val="7"/>
+    </comp>
+    <comp lib="0" loc="(870,540)" name="Clock">
+      <a name="appearance" val="NewPins"/>
+    </comp>
     <comp lib="2" loc="(1770,520)" name="Multiplexer">
       <a name="select" val="2"/>
       <a name="width" val="5"/>
@@ -137,15 +152,19 @@
     <comp loc="(1600,500)" name="instruction_decoder"/>
     <comp loc="(2010,500)" name="regfile"/>
     <comp loc="(2390,500)" name="memory_controller"/>
-    <wire from="(1010,500)" to="(1010,750)"/>
+    <comp loc="(2930,500)" name="alu"/>
+    <wire from="(1000,1170)" to="(2940,1170)"/>
+    <wire from="(1000,560)" to="(1000,1170)"/>
+    <wire from="(1000,560)" to="(1040,560)"/>
+    <wire from="(1010,500)" to="(1010,810)"/>
     <wire from="(1010,500)" to="(1040,500)"/>
-    <wire from="(1010,750)" to="(1630,750)"/>
-    <wire from="(1020,520)" to="(1020,740)"/>
+    <wire from="(1010,810)" to="(1630,810)"/>
+    <wire from="(1020,520)" to="(1020,800)"/>
     <wire from="(1020,520)" to="(1040,520)"/>
-    <wire from="(1020,740)" to="(1620,740)"/>
-    <wire from="(1030,540)" to="(1030,730)"/>
+    <wire from="(1020,800)" to="(1620,800)"/>
+    <wire from="(1030,540)" to="(1030,790)"/>
     <wire from="(1030,540)" to="(1040,540)"/>
-    <wire from="(1030,730)" to="(1610,730)"/>
+    <wire from="(1030,790)" to="(1610,790)"/>
     <wire from="(1260,500)" to="(1360,500)"/>
     <wire from="(1260,520)" to="(1350,520)"/>
     <wire from="(1260,540)" to="(1340,540)"/>
@@ -153,6 +172,15 @@
     <wire from="(1260,580)" to="(1330,580)"/>
     <wire from="(1260,600)" to="(1320,600)"/>
     <wire from="(1260,620)" to="(1310,620)"/>
+    <wire from="(1260,640)" to="(1300,640)"/>
+    <wire from="(1260,660)" to="(1290,660)"/>
+    <wire from="(1260,680)" to="(1280,680)"/>
+    <wire from="(1280,1160)" to="(2650,1160)"/>
+    <wire from="(1280,680)" to="(1280,1160)"/>
+    <wire from="(1290,1150)" to="(2690,1150)"/>
+    <wire from="(1290,660)" to="(1290,1150)"/>
+    <wire from="(1300,1140)" to="(2680,1140)"/>
+    <wire from="(1300,640)" to="(1300,1140)"/>
     <wire from="(1310,620)" to="(1310,780)"/>
     <wire from="(1310,780)" to="(2080,780)"/>
     <wire from="(1320,600)" to="(1320,770)"/>
@@ -175,11 +203,13 @@
     <wire from="(1600,580)" to="(1620,580)"/>
     <wire from="(1600,600)" to="(1610,600)"/>
     <wire from="(1600,620)" to="(1670,620)"/>
-    <wire from="(1610,600)" to="(1610,730)"/>
+    <wire from="(1610,410)" to="(1610,600)"/>
+    <wire from="(1610,410)" to="(2660,410)"/>
+    <wire from="(1610,600)" to="(1610,790)"/>
     <wire from="(1620,430)" to="(1620,580)"/>
     <wire from="(1620,430)" to="(2110,430)"/>
-    <wire from="(1620,580)" to="(1620,740)"/>
-    <wire from="(1630,500)" to="(1630,750)"/>
+    <wire from="(1620,580)" to="(1620,800)"/>
+    <wire from="(1630,500)" to="(1630,810)"/>
     <wire from="(1640,510)" to="(1640,520)"/>
     <wire from="(1640,510)" to="(1730,510)"/>
     <wire from="(1650,520)" to="(1650,540)"/>
@@ -212,6 +242,7 @@
     <wire from="(2100,720)" to="(2470,720)"/>
     <wire from="(2100,890)" to="(2160,890)"/>
     <wire from="(2110,430)" to="(2110,530)"/>
+    <wire from="(2110,430)" to="(2680,430)"/>
     <wire from="(2110,710)" to="(2110,880)"/>
     <wire from="(2110,710)" to="(2460,710)"/>
     <wire from="(2110,880)" to="(2160,880)"/>
@@ -245,6 +276,7 @@
     <wire from="(2390,640)" to="(2430,640)"/>
     <wire from="(2410,960)" to="(2480,960)"/>
     <wire from="(2430,450)" to="(2430,640)"/>
+    <wire from="(2430,450)" to="(2690,450)"/>
     <wire from="(2440,540)" to="(2440,690)"/>
     <wire from="(2450,500)" to="(2450,700)"/>
     <wire from="(2460,560)" to="(2460,710)"/>
@@ -253,9 +285,30 @@
     <wire from="(2480,780)" to="(2480,960)"/>
     <wire from="(2490,420)" to="(2490,520)"/>
     <wire from="(2490,520)" to="(2490,580)"/>
+    <wire from="(2650,500)" to="(2650,1160)"/>
+    <wire from="(2650,500)" to="(2710,500)"/>
+    <wire from="(2660,410)" to="(2660,530)"/>
+    <wire from="(2660,410)" to="(2840,410)"/>
+    <wire from="(2680,430)" to="(2680,520)"/>
+    <wire from="(2680,520)" to="(2710,520)"/>
+    <wire from="(2680,540)" to="(2710,540)"/>
+    <wire from="(2680,580)" to="(2680,1140)"/>
+    <wire from="(2680,580)" to="(2710,580)"/>
+    <wire from="(2690,450)" to="(2690,560)"/>
+    <wire from="(2690,450)" to="(2950,450)"/>
+    <wire from="(2690,560)" to="(2690,600)"/>
+    <wire from="(2690,560)" to="(2710,560)"/>
+    <wire from="(2690,600)" to="(2710,600)"/>
+    <wire from="(2690,620)" to="(2690,1150)"/>
+    <wire from="(2690,620)" to="(2710,620)"/>
+    <wire from="(2930,500)" to="(2950,500)"/>
+    <wire from="(2930,520)" to="(2940,520)"/>
+    <wire from="(2940,520)" to="(2940,1170)"/>
+    <wire from="(2950,450)" to="(2950,500)"/>
     <wire from="(870,450)" to="(1670,450)"/>
     <wire from="(870,450)" to="(870,500)"/>
     <wire from="(870,500)" to="(880,500)"/>
+    <wire from="(870,540)" to="(880,540)"/>
     <wire from="(940,500)" to="(970,500)"/>
     <wire from="(970,440)" to="(1370,440)"/>
     <wire from="(970,440)" to="(970,500)"/>
@@ -948,6 +1001,10 @@
     <a name="circuit" val="microcode"/>
     <a name="circuitnamedboxfixedsize" val="true"/>
     <a name="simulationFrequency" val="1.0"/>
+    <comp lib="0" loc="(130,270)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="stall"/>
+    </comp>
     <comp lib="0" loc="(130,300)" name="Clock">
       <a name="appearance" val="NewPins"/>
     </comp>
@@ -994,6 +1051,9 @@
     </comp>
     <comp lib="0" loc="(610,310)" name="Splitter">
       <a name="appear" val="right"/>
+      <a name="bit10" val="7"/>
+      <a name="bit11" val="8"/>
+      <a name="bit12" val="9"/>
       <a name="bit3" val="2"/>
       <a name="bit4" val="3"/>
       <a name="bit5" val="3"/>
@@ -1001,8 +1061,8 @@
       <a name="bit7" val="4"/>
       <a name="bit8" val="5"/>
       <a name="bit9" val="6"/>
-      <a name="fanout" val="7"/>
-      <a name="incoming" val="10"/>
+      <a name="fanout" val="10"/>
+      <a name="incoming" val="13"/>
       <a name="spacing" val="3"/>
     </comp>
     <comp lib="0" loc="(650,320)" name="Pin">
@@ -1049,6 +1109,27 @@
       <a name="label" val="mem_load"/>
       <a name="type" val="output"/>
     </comp>
+    <comp lib="0" loc="(650,530)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="alu_set1"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="0" loc="(650,560)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="alu_set2"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="0" loc="(650,590)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="alu_enable"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="1" loc="(150,270)" name="NOT Gate">
+      <a name="size" val="20"/>
+    </comp>
     <comp lib="5" loc="(190,260)" name="Counter">
       <a name="appearance" val="classic"/>
       <a name="max" val="0x7"/>
@@ -1058,12 +1139,13 @@
     <comp lib="5" loc="(310,250)" name="ROM">
       <a name="addrWidth" val="20"/>
       <a name="appearance" val="logisim_evolution"/>
-      <a name="contents">addr/data: 20 10
+      <a name="contents">addr/data: 20 13
 0
 </a>
-      <a name="dataWidth" val="10"/>
+      <a name="dataWidth" val="13"/>
     </comp>
     <wire from="(130,300)" to="(170,300)"/>
+    <wire from="(150,270)" to="(160,270)"/>
     <wire from="(170,280)" to="(170,300)"/>
     <wire from="(190,260)" to="(240,260)"/>
     <wire from="(200,160)" to="(240,160)"/>
@@ -1079,6 +1161,9 @@
     <wire from="(630,440)" to="(650,440)"/>
     <wire from="(630,470)" to="(650,470)"/>
     <wire from="(630,500)" to="(650,500)"/>
+    <wire from="(630,530)" to="(650,530)"/>
+    <wire from="(630,560)" to="(650,560)"/>
+    <wire from="(630,590)" to="(650,590)"/>
   </circuit>
   <circuit name="memory_controller">
     <a name="appearance" val="logisim_evolution"/>
@@ -1811,7 +1896,7 @@
       <circ-port dir="in" pin="320,520" x="50" y="90"/>
       <circ-port dir="in" pin="330,110" x="50" y="100"/>
       <circ-port dir="in" pin="330,130" x="50" y="110"/>
-      <circ-port dir="in" pin="400,240" x="50" y="120"/>
+      <circ-port dir="in" pin="340,240" x="50" y="120"/>
       <circ-port dir="out" pin="1080,410" x="270" y="60"/>
       <circ-port dir="out" pin="1080,580" x="270" y="70"/>
     </appear>
@@ -1867,16 +1952,16 @@
       <a name="label" val="func"/>
       <a name="width" val="3"/>
     </comp>
+    <comp lib="0" loc="(340,240)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="alt_func"/>
+    </comp>
     <comp lib="0" loc="(350,130)" name="Splitter">
       <a name="appear" val="right"/>
       <a name="bit1" val="0"/>
       <a name="bit2" val="none"/>
       <a name="fanout" val="1"/>
       <a name="incoming" val="3"/>
-    </comp>
-    <comp lib="0" loc="(400,240)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="label" val="alt_func"/>
     </comp>
     <comp lib="0" loc="(550,700)" name="Splitter">
       <a name="appear" val="right"/>
@@ -1915,7 +2000,7 @@
       <a name="fanout" val="1"/>
       <a name="incoming" val="32"/>
     </comp>
-    <comp lib="0" loc="(570,310)" name="Splitter">
+    <comp lib="0" loc="(570,320)" name="Splitter">
       <a name="facing" val="north"/>
       <a name="spacing" val="2"/>
     </comp>
@@ -1961,8 +2046,7 @@
     <comp lib="0" loc="(690,710)" name="Constant">
       <a name="value" val="0x0"/>
     </comp>
-    <comp lib="0" loc="(700,580)" name="Constant"/>
-    <comp lib="0" loc="(710,530)" name="Constant">
+    <comp lib="0" loc="(710,540)" name="Constant">
       <a name="value" val="0x0"/>
     </comp>
     <comp lib="0" loc="(720,450)" name="Bit Extender">
@@ -2043,6 +2127,7 @@
       <a name="fanout" val="1"/>
       <a name="incoming" val="32"/>
     </comp>
+    <comp lib="0" loc="(820,580)" name="Pull Resistor"/>
     <comp lib="0" loc="(840,420)" name="Splitter">
       <a name="appear" val="right"/>
       <a name="bit0" val="none"/>
@@ -2121,13 +2206,13 @@
       <a name="fanout" val="1"/>
       <a name="incoming" val="32"/>
     </comp>
-    <comp lib="1" loc="(540,290)" name="NOT Gate">
+    <comp lib="1" loc="(520,290)" name="OR Gate">
       <a name="facing" val="south"/>
-      <a name="size" val="20"/>
+      <a name="size" val="30"/>
     </comp>
-    <comp lib="1" loc="(560,290)" name="NOT Gate">
+    <comp lib="1" loc="(560,290)" name="OR Gate">
       <a name="facing" val="south"/>
-      <a name="size" val="20"/>
+      <a name="size" val="30"/>
     </comp>
     <comp lib="1" loc="(600,290)" name="OR Gate">
       <a name="facing" val="south"/>
@@ -2135,10 +2220,6 @@
       <a name="size" val="30"/>
     </comp>
     <comp lib="1" loc="(640,290)" name="OR Gate">
-      <a name="facing" val="south"/>
-      <a name="size" val="30"/>
-    </comp>
-    <comp lib="1" loc="(670,550)" name="AND Gate">
       <a name="facing" val="south"/>
       <a name="size" val="30"/>
     </comp>
@@ -2155,7 +2236,8 @@
       <a name="size" val="30"/>
       <a name="width" val="32"/>
     </comp>
-    <comp lib="1" loc="(790,580)" name="NOT Gate">
+    <comp lib="1" loc="(790,580)" name="Controlled Inverter">
+      <a name="control" val="left"/>
       <a name="size" val="20"/>
     </comp>
     <comp lib="1" loc="(790,890)" name="OR Gate">
@@ -2219,9 +2301,6 @@
       <a name="ongoal" val="stay"/>
       <a name="width" val="5"/>
     </comp>
-    <comp lib="9" loc="(874,555)" name="Text">
-      <a name="text" val="TODO: Rework counter logic"/>
-    </comp>
     <comp loc="(920,630)" name="universal_shift"/>
     <wire from="(1000,410)" to="(1000,450)"/>
     <wire from="(1000,410)" to="(1030,410)"/>
@@ -2230,45 +2309,58 @@
     <wire from="(1030,280)" to="(1030,410)"/>
     <wire from="(1030,410)" to="(1080,410)"/>
     <wire from="(310,390)" to="(340,390)"/>
-    <wire from="(310,410)" to="(360,410)"/>
+    <wire from="(310,410)" to="(350,410)"/>
     <wire from="(310,430)" to="(350,430)"/>
-    <wire from="(320,500)" to="(360,500)"/>
-    <wire from="(320,520)" to="(360,520)"/>
+    <wire from="(320,500)" to="(330,500)"/>
+    <wire from="(320,520)" to="(330,520)"/>
     <wire from="(320,600)" to="(720,600)"/>
     <wire from="(330,110)" to="(480,110)"/>
     <wire from="(330,130)" to="(350,130)"/>
+    <wire from="(330,460)" to="(330,500)"/>
+    <wire from="(330,460)" to="(450,460)"/>
+    <wire from="(330,500)" to="(360,500)"/>
+    <wire from="(330,520)" to="(330,570)"/>
+    <wire from="(330,520)" to="(360,520)"/>
+    <wire from="(330,570)" to="(440,570)"/>
+    <wire from="(340,240)" to="(460,240)"/>
     <wire from="(340,390)" to="(340,670)"/>
     <wire from="(340,390)" to="(360,390)"/>
     <wire from="(340,670)" to="(700,670)"/>
     <wire from="(350,120)" to="(350,130)"/>
     <wire from="(350,120)" to="(480,120)"/>
+    <wire from="(350,250)" to="(350,410)"/>
+    <wire from="(350,250)" to="(510,250)"/>
+    <wire from="(350,410)" to="(360,410)"/>
     <wire from="(350,430)" to="(350,540)"/>
     <wire from="(350,430)" to="(360,430)"/>
     <wire from="(350,540)" to="(360,540)"/>
     <wire from="(370,140)" to="(450,140)"/>
-    <wire from="(400,240)" to="(460,240)"/>
     <wire from="(420,390)" to="(510,390)"/>
     <wire from="(420,500)" to="(490,500)"/>
+    <wire from="(440,560)" to="(440,570)"/>
+    <wire from="(440,560)" to="(710,560)"/>
     <wire from="(450,140)" to="(450,360)"/>
     <wire from="(450,360)" to="(590,360)"/>
+    <wire from="(450,460)" to="(450,570)"/>
+    <wire from="(450,570)" to="(670,570)"/>
     <wire from="(460,240)" to="(460,660)"/>
     <wire from="(460,240)" to="(590,240)"/>
     <wire from="(460,660)" to="(640,660)"/>
     <wire from="(480,140)" to="(480,230)"/>
     <wire from="(480,230)" to="(670,230)"/>
     <wire from="(490,140)" to="(490,220)"/>
-    <wire from="(490,220)" to="(560,220)"/>
+    <wire from="(490,220)" to="(530,220)"/>
     <wire from="(490,420)" to="(490,500)"/>
     <wire from="(490,420)" to="(740,420)"/>
-    <wire from="(490,500)" to="(490,570)"/>
+    <wire from="(490,500)" to="(490,850)"/>
     <wire from="(490,500)" to="(780,500)"/>
-    <wire from="(490,570)" to="(490,850)"/>
-    <wire from="(490,570)" to="(670,570)"/>
     <wire from="(490,850)" to="(720,850)"/>
     <wire from="(500,140)" to="(500,210)"/>
     <wire from="(500,210)" to="(600,210)"/>
     <wire from="(510,140)" to="(510,200)"/>
     <wire from="(510,200)" to="(610,200)"/>
+    <wire from="(510,250)" to="(510,260)"/>
+    <wire from="(510,250)" to="(550,250)"/>
     <wire from="(510,390)" to="(510,400)"/>
     <wire from="(510,400)" to="(510,480)"/>
     <wire from="(510,400)" to="(790,400)"/>
@@ -2279,25 +2371,29 @@
     <wire from="(510,830)" to="(730,830)"/>
     <wire from="(520,140)" to="(520,190)"/>
     <wire from="(520,190)" to="(730,190)"/>
+    <wire from="(520,290)" to="(520,300)"/>
+    <wire from="(520,300)" to="(540,300)"/>
     <wire from="(530,140)" to="(530,180)"/>
-    <wire from="(530,180)" to="(540,180)"/>
+    <wire from="(530,180)" to="(570,180)"/>
+    <wire from="(530,220)" to="(530,260)"/>
+    <wire from="(530,220)" to="(630,220)"/>
     <wire from="(540,140)" to="(540,170)"/>
     <wire from="(540,170)" to="(740,170)"/>
-    <wire from="(540,180)" to="(540,270)"/>
-    <wire from="(540,180)" to="(650,180)"/>
     <wire from="(550,140)" to="(550,160)"/>
     <wire from="(550,160)" to="(750,160)"/>
-    <wire from="(560,220)" to="(560,270)"/>
-    <wire from="(560,220)" to="(630,220)"/>
-    <wire from="(570,310)" to="(640,310)"/>
+    <wire from="(550,250)" to="(550,260)"/>
+    <wire from="(560,290)" to="(560,300)"/>
+    <wire from="(570,180)" to="(570,260)"/>
+    <wire from="(570,180)" to="(650,180)"/>
+    <wire from="(570,320)" to="(640,320)"/>
     <wire from="(570,710)" to="(630,710)"/>
     <wire from="(590,240)" to="(590,260)"/>
     <wire from="(590,360)" to="(590,790)"/>
     <wire from="(590,790)" to="(930,790)"/>
     <wire from="(600,210)" to="(600,260)"/>
     <wire from="(600,210)" to="(680,210)"/>
-    <wire from="(600,290)" to="(600,320)"/>
-    <wire from="(600,320)" to="(660,320)"/>
+    <wire from="(600,290)" to="(600,330)"/>
+    <wire from="(600,330)" to="(660,330)"/>
     <wire from="(600,340)" to="(600,780)"/>
     <wire from="(600,340)" to="(740,340)"/>
     <wire from="(600,780)" to="(940,780)"/>
@@ -2307,41 +2403,37 @@
     <wire from="(630,220)" to="(630,260)"/>
     <wire from="(640,290)" to="(640,300)"/>
     <wire from="(640,300)" to="(650,300)"/>
-    <wire from="(640,310)" to="(640,650)"/>
+    <wire from="(640,320)" to="(640,650)"/>
     <wire from="(640,650)" to="(700,650)"/>
     <wire from="(640,660)" to="(640,680)"/>
     <wire from="(650,180)" to="(650,260)"/>
-    <wire from="(650,300)" to="(650,510)"/>
-    <wire from="(650,510)" to="(650,630)"/>
-    <wire from="(650,510)" to="(660,510)"/>
+    <wire from="(650,300)" to="(650,530)"/>
+    <wire from="(650,530)" to="(650,580)"/>
+    <wire from="(650,530)" to="(780,530)"/>
+    <wire from="(650,580)" to="(650,630)"/>
+    <wire from="(650,580)" to="(710,580)"/>
     <wire from="(650,630)" to="(700,630)"/>
-    <wire from="(660,320)" to="(660,380)"/>
+    <wire from="(660,330)" to="(660,380)"/>
     <wire from="(660,380)" to="(660,450)"/>
     <wire from="(660,380)" to="(810,380)"/>
     <wire from="(660,450)" to="(680,450)"/>
-    <wire from="(660,510)" to="(660,520)"/>
     <wire from="(660,700)" to="(670,700)"/>
     <wire from="(670,230)" to="(670,370)"/>
     <wire from="(670,370)" to="(970,370)"/>
-    <wire from="(670,550)" to="(670,560)"/>
-    <wire from="(670,560)" to="(710,560)"/>
     <wire from="(670,690)" to="(670,700)"/>
     <wire from="(670,690)" to="(700,690)"/>
     <wire from="(680,210)" to="(680,260)"/>
-    <wire from="(680,510)" to="(680,520)"/>
-    <wire from="(680,510)" to="(760,510)"/>
     <wire from="(690,290)" to="(690,350)"/>
     <wire from="(690,350)" to="(950,350)"/>
     <wire from="(690,570)" to="(710,570)"/>
     <wire from="(690,710)" to="(700,710)"/>
     <wire from="(700,200)" to="(700,260)"/>
     <wire from="(700,200)" to="(710,200)"/>
-    <wire from="(700,580)" to="(710,580)"/>
     <wire from="(710,200)" to="(710,360)"/>
     <wire from="(710,360)" to="(940,360)"/>
-    <wire from="(710,530)" to="(720,530)"/>
+    <wire from="(710,540)" to="(720,540)"/>
     <wire from="(720,450)" to="(730,450)"/>
-    <wire from="(720,530)" to="(720,550)"/>
+    <wire from="(720,540)" to="(720,550)"/>
     <wire from="(720,590)" to="(720,600)"/>
     <wire from="(720,850)" to="(720,900)"/>
     <wire from="(720,850)" to="(760,850)"/>
@@ -2358,13 +2450,12 @@
     <wire from="(730,930)" to="(760,930)"/>
     <wire from="(740,170)" to="(740,260)"/>
     <wire from="(740,290)" to="(740,340)"/>
-    <wire from="(740,580)" to="(760,580)"/>
+    <wire from="(740,580)" to="(770,580)"/>
     <wire from="(750,160)" to="(750,260)"/>
-    <wire from="(760,510)" to="(760,580)"/>
-    <wire from="(760,580)" to="(770,580)"/>
     <wire from="(780,420)" to="(780,430)"/>
     <wire from="(780,420)" to="(790,420)"/>
-    <wire from="(790,580)" to="(1080,580)"/>
+    <wire from="(780,530)" to="(780,570)"/>
+    <wire from="(790,580)" to="(820,580)"/>
     <wire from="(790,890)" to="(890,890)"/>
     <wire from="(790,940)" to="(900,940)"/>
     <wire from="(800,450)" to="(800,490)"/>
@@ -2375,6 +2466,7 @@
     <wire from="(810,380)" to="(810,390)"/>
     <wire from="(810,430)" to="(810,470)"/>
     <wire from="(810,470)" to="(900,470)"/>
+    <wire from="(820,580)" to="(1080,580)"/>
     <wire from="(830,410)" to="(840,410)"/>
     <wire from="(840,410)" to="(840,420)"/>
     <wire from="(840,410)" to="(960,410)"/>
@@ -2404,18 +2496,33 @@
     <wire from="(990,450)" to="(1000,450)"/>
   </circuit>
   <circuit name="universal_shift">
-    <a name="appearance" val="logisim_evolution"/>
+    <a name="appearance" val="custom"/>
     <a name="circuit" val="universal_shift"/>
     <a name="circuitnamedboxfixedsize" val="true"/>
     <a name="simulationFrequency" val="1.0"/>
     <appear>
-      <rect fill="none" height="60" stroke="#000000" width="220" x="50" y="50"/>
+      <rect fill="#ffffff" height="3" stroke="none" width="10" x="50" y="59"/>
+      <text dominant-baseline="alphabetic" fill="#ffffff" font-family="Dialog" font-size="12" text-anchor="start" x="65" y="64">out_en</text>
+      <rect fill="#ffffff" height="4" stroke="none" width="10" x="50" y="78"/>
+      <text dominant-baseline="alphabetic" fill="#ffffff" font-family="Dialog" font-size="12" text-anchor="start" x="65" y="84">mode</text>
+      <rect fill="#ffffff" height="4" stroke="none" width="10" x="50" y="98"/>
+      <text dominant-baseline="alphabetic" fill="#ffffff" font-family="Dialog" font-size="12" text-anchor="start" x="65" y="104">data_in</text>
+      <rect fill="#ffffff" height="3" stroke="none" width="10" x="50" y="119"/>
+      <text dominant-baseline="alphabetic" fill="#ffffff" font-family="Dialog" font-size="12" text-anchor="start" x="65" y="124">dsr</text>
+      <rect fill="#ffffff" height="3" stroke="none" width="10" x="50" y="139"/>
+      <text dominant-baseline="alphabetic" fill="#ffffff" font-family="Dialog" font-size="12" text-anchor="start" x="65" y="144">dsl</text>
+      <rect fill="#ffffff" height="4" stroke="none" width="10" x="260" y="58"/>
+      <text dominant-baseline="alphabetic" fill="#ffffff" font-family="Dialog" font-size="12" text-anchor="end" x="255" y="64">data_out</text>
+      <rect fill="#ffffff" height="20" stroke="none" width="200" x="60" y="150"/>
+      <rect fill="none" height="120" stroke="#ffffff" stroke-width="2" width="200" x="60" y="50"/>
+      <text dominant-baseline="alphabetic" font-family="Dialog" font-size="14" font-weight="bold" text-anchor="middle" x="160" y="164">universal_shift</text>
+      <visible-register height="10" path="/Register(800,320)" stroke-width="0" width="53" x="114" y="52"/>
       <circ-anchor facing="east" x="270" y="60"/>
-      <circ-port dir="in" pin="380,360" x="50" y="60"/>
-      <circ-port dir="in" pin="380,490" x="50" y="80"/>
-      <circ-port dir="in" pin="380,540" x="50" y="90"/>
-      <circ-port dir="in" pin="390,220" x="50" y="100"/>
-      <circ-port dir="in" pin="390,250" x="50" y="70"/>
+      <circ-port dir="in" pin="380,360" x="50" y="100"/>
+      <circ-port dir="in" pin="380,490" x="50" y="120"/>
+      <circ-port dir="in" pin="380,540" x="50" y="140"/>
+      <circ-port dir="in" pin="390,220" x="50" y="60"/>
+      <circ-port dir="in" pin="390,250" x="50" y="80"/>
       <circ-port dir="out" pin="1040,350" x="270" y="60"/>
     </appear>
     <comp lib="0" loc="(1040,350)" name="Pin">
@@ -2620,7 +2727,7 @@
       <a name="appearance" val="logisim_evolution"/>
       <a name="width" val="32"/>
     </comp>
-    <comp lib="9" loc="(265,109)" name="Text">
+    <comp lib="9" loc="(265,105)" name="Text">
       <a name="text">Mode:
 00 - hold
 01 - shift right
