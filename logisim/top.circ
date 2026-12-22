@@ -169,6 +169,8 @@
     <wire from="(1170,780)" to="(1230,780)"/>
     <wire from="(1170,800)" to="(1220,800)"/>
     <wire from="(1170,820)" to="(1210,820)"/>
+    <wire from="(1170,840)" to="(1200,840)"/>
+    <wire from="(1200,840)" to="(1200,930)"/>
     <wire from="(1210,1240)" to="(3080,1240)"/>
     <wire from="(1210,820)" to="(1210,1240)"/>
     <wire from="(1220,1230)" to="(3070,1230)"/>
@@ -330,6 +332,9 @@
     <wire from="(3320,520)" to="(3330,520)"/>
     <wire from="(3330,450)" to="(3330,520)"/>
     <wire from="(3330,450)" to="(3350,450)"/>
+    <wire from="(750,520)" to="(750,930)"/>
+    <wire from="(750,520)" to="(820,520)"/>
+    <wire from="(750,930)" to="(1200,930)"/>
     <wire from="(810,450)" to="(1670,450)"/>
     <wire from="(810,450)" to="(810,500)"/>
     <wire from="(810,500)" to="(820,500)"/>
@@ -1116,13 +1121,13 @@
     <comp lib="0" loc="(650,320)" name="Pin">
       <a name="appearance" val="NewPins"/>
       <a name="facing" val="west"/>
-      <a name="label" val="reg_rd"/>
+      <a name="label" val="reg_read"/>
       <a name="type" val="output"/>
     </comp>
     <comp lib="0" loc="(650,350)" name="Pin">
       <a name="appearance" val="NewPins"/>
       <a name="facing" val="west"/>
-      <a name="label" val="reg_wr"/>
+      <a name="label" val="reg_write"/>
       <a name="type" val="output"/>
     </comp>
     <comp lib="0" loc="(650,380)" name="Pin">
@@ -1209,13 +1214,19 @@
     <comp lib="0" loc="(650,770)" name="Pin">
       <a name="appearance" val="NewPins"/>
       <a name="facing" val="west"/>
-      <a name="label" val="pc_flag_save"/>
+      <a name="label" val="pc_flag_write"/>
       <a name="type" val="output"/>
     </comp>
     <comp lib="0" loc="(650,800)" name="Pin">
       <a name="appearance" val="NewPins"/>
       <a name="facing" val="west"/>
       <a name="label" val="pc_flag_inv"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="0" loc="(650,830)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="inst_write"/>
       <a name="type" val="output"/>
     </comp>
     <comp lib="1" loc="(150,270)" name="NOT Gate">
@@ -1262,6 +1273,7 @@
     <wire from="(630,740)" to="(650,740)"/>
     <wire from="(630,770)" to="(650,770)"/>
     <wire from="(630,800)" to="(650,800)"/>
+    <wire from="(630,830)" to="(650,830)"/>
   </circuit>
   <circuit name="memory_controller">
     <a name="appearance" val="logisim_evolution"/>
